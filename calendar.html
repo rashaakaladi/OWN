@@ -1,0 +1,2546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dreamy Calendar 🌷</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+    --pink: #ffdce8;
+    --lavender: #e9e0ff;
+    --blue: #dceeff;
+    --mint: #dcf5e9;
+    --peach: #ffe9d8;
+    --ink: #65566f;
+    --white: #fffdfd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #f1edff, #eaf8ff);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(35px, 6vw, 65px);
+    color: #d78da9;
+    text-shadow: 3px 3px white;
+}
+
+.header p {
+    font-size: 15px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.stickers {
+    font-size: 30px;
+    margin: 15px;
+    letter-spacing: 10px;
+}
+
+/* YEAR INPUT */
+
+.input-box {
+    background: rgba(255,255,255,.8);
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #d7c4dc66;
+    text-align: center;
+}
+
+.input-box label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    padding: 14px;
+    width: 180px;
+    border: 2px solid #efcddd;
+    border-radius: 15px;
+    font-size: 18px;
+    text-align: center;
+    color: var(--ink);
+    outline: none;
+    font-family: inherit;
+}
+
+.input-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 15px;
+    background: #eabbd1;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: .3s;
+}
+
+.input-box button:hover {
+    background: #d99bb8;
+    transform: translateY(-3px);
+}
+
+#message {
+    color: #d47b9f;
+    margin-top: 12px;
+}
+
+/* CALENDAR */
+
+.calendar-heading {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 38px;
+    margin: 45px 0 25px;
+    color: #b28acb;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* MONTH CARD */
+
+.month {
+    padding: 22px;
+    border-radius: 25px;
+    background: var(--white);
+    box-shadow: 0 7px 22px #bdaacb44;
+    transition: .3s;
+    border: 3px solid white;
+}
+
+.month:hover {
+    transform: translateY(-6px) rotate(-.5deg);
+    box-shadow: 0 12px 28px #bdaacb66;
+}
+
+.month:nth-child(6n+1) {
+    background: #fff0f5;
+}
+
+.month:nth-child(6n+2) {
+    background: #f1edff;
+}
+
+.month:nth-child(6n+3) {
+    background: #eaf6ff;
+}
+
+.month:nth-child(6n+4) {
+    background: #edfff4;
+}
+
+.month:nth-child(6n+5) {
+    background: #fff3e9;
+}
+
+.month:nth-child(6n) {
+    background: #fff0fa;
+}
+
+.month-title {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 27px;
+    margin-bottom: 17px;
+    color: #b67f9d;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.days span {
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 0;
+    color: #a58aa9;
+}
+
+.dates span {
+    padding: 10px 2px;
+    margin: 2px;
+    border-radius: 50%;
+    font-size: 13px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dates span:not(.empty):hover {
+    background: white;
+    cursor: pointer;
+    color: #d47b9f;
+}
+
+.today {
+    background: #e8b4cc !important;
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 3px 9px #d99bb866;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin: 50px 0 15px;
+    font-family: 'Pacifico', cursive;
+    font-size: 23px;
+    color: #c38eac;
+}
+
+.actions {
+    text-align: center;
+    margin: 25px;
+}
+
+.actions button {
+    background: #d9c8f5;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 20px;
+    color: #66547b;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.actions button:hover {
+    background: #c7b1ed;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .month {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .input-box button {
+        margin: 12px 0 0;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .input-box, .actions {
+        display: none;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .month {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #eee;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="stickers">🌷 ✨ 🦋 🎀</div>
+    <h1>My Dreamy Calendar</h1>
+    <p>♡ A YEAR FULL OF LITTLE MOMENTS ♡</p>
+    <div class="stickers">☁️ 🌸 🧸 💗</div>
+</header>
+
+<section class="input-box">
+    <label for="yearInput">🎀 Enter your favourite year</label>
+
+    <input
+        type="number"
+        id="yearInput"
+        placeholder="e.g. 2027"
+        min="1"
+        max="9999"
+    >
+
+    <button onclick="generateCalendar()">
+        Create Calendar ✨
+    </button>
+
+    <p id="message"></p>
+</section>
+
+<h2 class="calendar-heading" id="calendarHeading">
+    Your Beautiful Year 🌸
+</h2>
+
+<main class="calendar-grid" id="calendar"></main>
+
+<div class="actions">
+    <button onclick="window.print()">
+        🖨️ Print My Calendar
+    </button>
+</div>
+
+<footer class="footer">
+    Made with ♡ and a little bit of magic ✨
+    <br>
+    <small style="font-size:13px">
+        Collect memories, not just dates 🌷
+    </small>
+</footer>
+
+<script>
+
+// MONTH NAMES
+const months = [
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
+];
+
+// WEEK DAYS
+const weekdays = [
+    "Sun", "Mon", "Tue",
+    "Wed", "Thu", "Fri", "Sat"
+];
+
+// GENERATE CALENDAR
+function generateCalendar() {
+
+    const year = Number(
+        document.getElementById("yearInput").value
+    );
+
+    const calendar = document.getElementById("calendar");
+    const heading = document.getElementById("calendarHeading");
+    const message = document.getElementById("message");
+
+    // VALIDATION
+    if (
+        !Number.isInteger(year) ||
+        year < 1 ||
+        year > 9999
+    ) {
+        message.textContent =
+            "Oops! Please enter a valid year 🌷";
+        return;
+    }
+
+    message.textContent = "";
+    calendar.innerHTML = "";
+
+    heading.textContent =
+        "✿ Your Beautiful " + year + " ✿";
+
+    const today = new Date();
+
+    // LOOP THROUGH ALL 12 MONTHS
+    for (let month = 0; month < 12; month++) {
+
+        // FIRST DAY OF MONTH
+        const firstDay =
+            new Date(year, month, 1).getDay();
+
+        // NUMBER OF DAYS IN MONTH
+        const totalDays =
+            new Date(year, month + 1, 0).getDate();
+
+        // MONTH CARD
+        const monthCard =
+            document.createElement("section");
+
+        monthCard.className = "month";
+
+        // MONTH TITLE
+        const title =
+            document.createElement("h3");
+
+        title.className = "month-title";
+        title.textContent =
+            months[month] + " 🌸";
+
+        monthCard.appendChild(title);
+
+        // WEEKDAY ROW
+        const dayRow =
+            document.createElement("div");
+
+        dayRow.className = "days";
+
+        weekdays.forEach(day => {
+
+            const dayElement =
+                document.createElement("span");
+
+            dayElement.textContent = day;
+            dayRow.appendChild(dayElement);
+
+        });
+
+        monthCard.appendChild(dayRow);
+
+        // DATE GRID
+        const dateGrid =
+            document.createElement("div");
+
+        dateGrid.className = "dates";
+
+        // EMPTY SPACES BEFORE FIRST DATE
+        for (let i = 0; i < firstDay; i++) {
+
+            const empty =
+                document.createElement("span");
+
+            empty.className = "empty";
+            empty.textContent = " ";
+
+            dateGrid.appendChild(empty);
+        }
+
+        // ADD ALL DATES
+        for (let day = 1; day <= totalDays; day++) {
+
+            const dateElement =
+                document.createElement("span");
+
+            dateElement.textContent = day;
+
+            // HIGHLIGHT TODAY
+            if (
+                year === today.getFullYear() &&
+                month === today.getMonth() &&
+                day === today.getDate()
+            ) {
+                dateElement.classList.add("today");
+                dateElement.title = "Today 💗";
+            }
+
+            dateGrid.appendChild(dateElement);
+        }
+
+        monthCard.appendChild(dateGrid);
+
+        calendar.appendChild(monthCard);
+    }
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("yearInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            generateCalendar();
+        }
+
+    });
+
+// DEFAULT YEAR
+document.getElementById("yearInput").value =
+    new Date().getFullYear();
+
+generateCalendar();
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dreamy Calendar 🌷</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+    --pink: #ffdce8;
+    --lavender: #e9e0ff;
+    --blue: #dceeff;
+    --mint: #dcf5e9;
+    --peach: #ffe9d8;
+    --ink: #65566f;
+    --white: #fffdfd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #f1edff, #eaf8ff);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(35px, 6vw, 65px);
+    color: #d78da9;
+    text-shadow: 3px 3px white;
+}
+
+.header p {
+    font-size: 15px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.stickers {
+    font-size: 30px;
+    margin: 15px;
+    letter-spacing: 10px;
+}
+
+/* YEAR INPUT */
+
+.input-box {
+    background: rgba(255,255,255,.8);
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #d7c4dc66;
+    text-align: center;
+}
+
+.input-box label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    padding: 14px;
+    width: 180px;
+    border: 2px solid #efcddd;
+    border-radius: 15px;
+    font-size: 18px;
+    text-align: center;
+    color: var(--ink);
+    outline: none;
+    font-family: inherit;
+}
+
+.input-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 15px;
+    background: #eabbd1;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: .3s;
+}
+
+.input-box button:hover {
+    background: #d99bb8;
+    transform: translateY(-3px);
+}
+
+#message {
+    color: #d47b9f;
+    margin-top: 12px;
+}
+
+/* CALENDAR */
+
+.calendar-heading {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 38px;
+    margin: 45px 0 25px;
+    color: #b28acb;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* MONTH CARD */
+
+.month {
+    padding: 22px;
+    border-radius: 25px;
+    background: var(--white);
+    box-shadow: 0 7px 22px #bdaacb44;
+    transition: .3s;
+    border: 3px solid white;
+}
+
+.month:hover {
+    transform: translateY(-6px) rotate(-.5deg);
+    box-shadow: 0 12px 28px #bdaacb66;
+}
+
+.month:nth-child(6n+1) {
+    background: #fff0f5;
+}
+
+.month:nth-child(6n+2) {
+    background: #f1edff;
+}
+
+.month:nth-child(6n+3) {
+    background: #eaf6ff;
+}
+
+.month:nth-child(6n+4) {
+    background: #edfff4;
+}
+
+.month:nth-child(6n+5) {
+    background: #fff3e9;
+}
+
+.month:nth-child(6n) {
+    background: #fff0fa;
+}
+
+.month-title {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 27px;
+    margin-bottom: 17px;
+    color: #b67f9d;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.days span {
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 0;
+    color: #a58aa9;
+}
+
+.dates span {
+    padding: 10px 2px;
+    margin: 2px;
+    border-radius: 50%;
+    font-size: 13px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dates span:not(.empty):hover {
+    background: white;
+    cursor: pointer;
+    color: #d47b9f;
+}
+
+.today {
+    background: #e8b4cc !important;
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 3px 9px #d99bb866;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin: 50px 0 15px;
+    font-family: 'Pacifico', cursive;
+    font-size: 23px;
+    color: #c38eac;
+}
+
+.actions {
+    text-align: center;
+    margin: 25px;
+}
+
+.actions button {
+    background: #d9c8f5;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 20px;
+    color: #66547b;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.actions button:hover {
+    background: #c7b1ed;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .month {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .input-box button {
+        margin: 12px 0 0;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .input-box, .actions {
+        display: none;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .month {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #eee;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="stickers">🌷 ✨ 🦋 🎀</div>
+    <h1>My Dreamy Calendar</h1>
+    <p>♡ A YEAR FULL OF LITTLE MOMENTS ♡</p>
+    <div class="stickers">☁️ 🌸 🧸 💗</div>
+</header>
+
+<section class="input-box">
+    <label for="yearInput">🎀 Enter your favourite year</label>
+
+    <input
+        type="number"
+        id="yearInput"
+        placeholder="e.g. 2027"
+        min="1"
+        max="9999"
+    >
+
+    <button onclick="generateCalendar()">
+        Create Calendar ✨
+    </button>
+
+    <p id="message"></p>
+</section>
+
+<h2 class="calendar-heading" id="calendarHeading">
+    Your Beautiful Year 🌸
+</h2>
+
+<main class="calendar-grid" id="calendar"></main>
+
+<div class="actions">
+    <button onclick="window.print()">
+        🖨️ Print My Calendar
+    </button>
+</div>
+
+<footer class="footer">
+    Made with ♡ and a little bit of magic ✨
+    <br>
+    <small style="font-size:13px">
+        Collect memories, not just dates 🌷
+    </small>
+</footer>
+
+<script>
+
+// MONTH NAMES
+const months = [
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
+];
+
+// WEEK DAYS
+const weekdays = [
+    "Sun", "Mon", "Tue",
+    "Wed", "Thu", "Fri", "Sat"
+];
+
+// GENERATE CALENDAR
+function generateCalendar() {
+
+    const year = Number(
+        document.getElementById("yearInput").value
+    );
+
+    const calendar = document.getElementById("calendar");
+    const heading = document.getElementById("calendarHeading");
+    const message = document.getElementById("message");
+
+    // VALIDATION
+    if (
+        !Number.isInteger(year) ||
+        year < 1 ||
+        year > 9999
+    ) {
+        message.textContent =
+            "Oops! Please enter a valid year 🌷";
+        return;
+    }
+
+    message.textContent = "";
+    calendar.innerHTML = "";
+
+    heading.textContent =
+        "✿ Your Beautiful " + year + " ✿";
+
+    const today = new Date();
+
+    // LOOP THROUGH ALL 12 MONTHS
+    for (let month = 0; month < 12; month++) {
+
+        // FIRST DAY OF MONTH
+        const firstDay =
+            new Date(year, month, 1).getDay();
+
+        // NUMBER OF DAYS IN MONTH
+        const totalDays =
+            new Date(year, month + 1, 0).getDate();
+
+        // MONTH CARD
+        const monthCard =
+            document.createElement("section");
+
+        monthCard.className = "month";
+
+        // MONTH TITLE
+        const title =
+            document.createElement("h3");
+
+        title.className = "month-title";
+        title.textContent =
+            months[month] + " 🌸";
+
+        monthCard.appendChild(title);
+
+        // WEEKDAY ROW
+        const dayRow =
+            document.createElement("div");
+
+        dayRow.className = "days";
+
+        weekdays.forEach(day => {
+
+            const dayElement =
+                document.createElement("span");
+
+            dayElement.textContent = day;
+            dayRow.appendChild(dayElement);
+
+        });
+
+        monthCard.appendChild(dayRow);
+
+        // DATE GRID
+        const dateGrid =
+            document.createElement("div");
+
+        dateGrid.className = "dates";
+
+        // EMPTY SPACES BEFORE FIRST DATE
+        for (let i = 0; i < firstDay; i++) {
+
+            const empty =
+                document.createElement("span");
+
+            empty.className = "empty";
+            empty.textContent = " ";
+
+            dateGrid.appendChild(empty);
+        }
+
+        // ADD ALL DATES
+        for (let day = 1; day <= totalDays; day++) {
+
+            const dateElement =
+                document.createElement("span");
+
+            dateElement.textContent = day;
+
+            // HIGHLIGHT TODAY
+            if (
+                year === today.getFullYear() &&
+                month === today.getMonth() &&
+                day === today.getDate()
+            ) {
+                dateElement.classList.add("today");
+                dateElement.title = "Today 💗";
+            }
+
+            dateGrid.appendChild(dateElement);
+        }
+
+        monthCard.appendChild(dateGrid);
+
+        calendar.appendChild(monthCard);
+    }
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("yearInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            generateCalendar();
+        }
+
+    });
+
+// DEFAULT YEAR
+document.getElementById("yearInput").value =
+    new Date().getFullYear();
+
+generateCalendar();
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dreamy Calendar 🌷</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+    --pink: #ffdce8;
+    --lavender: #e9e0ff;
+    --blue: #dceeff;
+    --mint: #dcf5e9;
+    --peach: #ffe9d8;
+    --ink: #65566f;
+    --white: #fffdfd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #f1edff, #eaf8ff);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(35px, 6vw, 65px);
+    color: #d78da9;
+    text-shadow: 3px 3px white;
+}
+
+.header p {
+    font-size: 15px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.stickers {
+    font-size: 30px;
+    margin: 15px;
+    letter-spacing: 10px;
+}
+
+/* YEAR INPUT */
+
+.input-box {
+    background: rgba(255,255,255,.8);
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #d7c4dc66;
+    text-align: center;
+}
+
+.input-box label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    padding: 14px;
+    width: 180px;
+    border: 2px solid #efcddd;
+    border-radius: 15px;
+    font-size: 18px;
+    text-align: center;
+    color: var(--ink);
+    outline: none;
+    font-family: inherit;
+}
+
+.input-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 15px;
+    background: #eabbd1;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: .3s;
+}
+
+.input-box button:hover {
+    background: #d99bb8;
+    transform: translateY(-3px);
+}
+
+#message {
+    color: #d47b9f;
+    margin-top: 12px;
+}
+
+/* CALENDAR */
+
+.calendar-heading {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 38px;
+    margin: 45px 0 25px;
+    color: #b28acb;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* MONTH CARD */
+
+.month {
+    padding: 22px;
+    border-radius: 25px;
+    background: var(--white);
+    box-shadow: 0 7px 22px #bdaacb44;
+    transition: .3s;
+    border: 3px solid white;
+}
+
+.month:hover {
+    transform: translateY(-6px) rotate(-.5deg);
+    box-shadow: 0 12px 28px #bdaacb66;
+}
+
+.month:nth-child(6n+1) {
+    background: #fff0f5;
+}
+
+.month:nth-child(6n+2) {
+    background: #f1edff;
+}
+
+.month:nth-child(6n+3) {
+    background: #eaf6ff;
+}
+
+.month:nth-child(6n+4) {
+    background: #edfff4;
+}
+
+.month:nth-child(6n+5) {
+    background: #fff3e9;
+}
+
+.month:nth-child(6n) {
+    background: #fff0fa;
+}
+
+.month-title {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 27px;
+    margin-bottom: 17px;
+    color: #b67f9d;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.days span {
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 0;
+    color: #a58aa9;
+}
+
+.dates span {
+    padding: 10px 2px;
+    margin: 2px;
+    border-radius: 50%;
+    font-size: 13px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dates span:not(.empty):hover {
+    background: white;
+    cursor: pointer;
+    color: #d47b9f;
+}
+
+.today {
+    background: #e8b4cc !important;
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 3px 9px #d99bb866;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin: 50px 0 15px;
+    font-family: 'Pacifico', cursive;
+    font-size: 23px;
+    color: #c38eac;
+}
+
+.actions {
+    text-align: center;
+    margin: 25px;
+}
+
+.actions button {
+    background: #d9c8f5;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 20px;
+    color: #66547b;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.actions button:hover {
+    background: #c7b1ed;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .month {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .input-box button {
+        margin: 12px 0 0;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .input-box, .actions {
+        display: none;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .month {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #eee;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="stickers">🌷 ✨ 🦋 🎀</div>
+    <h1>My Dreamy Calendar</h1>
+    <p>♡ A YEAR FULL OF LITTLE MOMENTS ♡</p>
+    <div class="stickers">☁️ 🌸 🧸 💗</div>
+</header>
+
+<section class="input-box">
+    <label for="yearInput">🎀 Enter your favourite year</label>
+
+    <input
+        type="number"
+        id="yearInput"
+        placeholder="e.g. 2027"
+        min="1"
+        max="9999"
+    >
+
+    <button onclick="generateCalendar()">
+        Create Calendar ✨
+    </button>
+
+    <p id="message"></p>
+</section>
+
+<h2 class="calendar-heading" id="calendarHeading">
+    Your Beautiful Year 🌸
+</h2>
+
+<main class="calendar-grid" id="calendar"></main>
+
+<div class="actions">
+    <button onclick="window.print()">
+        🖨️ Print My Calendar
+    </button>
+</div>
+
+<footer class="footer">
+    Made with ♡ and a little bit of magic ✨
+    <br>
+    <small style="font-size:13px">
+        Collect memories, not just dates 🌷
+    </small>
+</footer>
+
+<script>
+
+// MONTH NAMES
+const months = [
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
+];
+
+// WEEK DAYS
+const weekdays = [
+    "Sun", "Mon", "Tue",
+    "Wed", "Thu", "Fri", "Sat"
+];
+
+// GENERATE CALENDAR
+function generateCalendar() {
+
+    const year = Number(
+        document.getElementById("yearInput").value
+    );
+
+    const calendar = document.getElementById("calendar");
+    const heading = document.getElementById("calendarHeading");
+    const message = document.getElementById("message");
+
+    // VALIDATION
+    if (
+        !Number.isInteger(year) ||
+        year < 1 ||
+        year > 9999
+    ) {
+        message.textContent =
+            "Oops! Please enter a valid year 🌷";
+        return;
+    }
+
+    message.textContent = "";
+    calendar.innerHTML = "";
+
+    heading.textContent =
+        "✿ Your Beautiful " + year + " ✿";
+
+    const today = new Date();
+
+    // LOOP THROUGH ALL 12 MONTHS
+    for (let month = 0; month < 12; month++) {
+
+        // FIRST DAY OF MONTH
+        const firstDay =
+            new Date(year, month, 1).getDay();
+
+        // NUMBER OF DAYS IN MONTH
+        const totalDays =
+            new Date(year, month + 1, 0).getDate();
+
+        // MONTH CARD
+        const monthCard =
+            document.createElement("section");
+
+        monthCard.className = "month";
+
+        // MONTH TITLE
+        const title =
+            document.createElement("h3");
+
+        title.className = "month-title";
+        title.textContent =
+            months[month] + " 🌸";
+
+        monthCard.appendChild(title);
+
+        // WEEKDAY ROW
+        const dayRow =
+            document.createElement("div");
+
+        dayRow.className = "days";
+
+        weekdays.forEach(day => {
+
+            const dayElement =
+                document.createElement("span");
+
+            dayElement.textContent = day;
+            dayRow.appendChild(dayElement);
+
+        });
+
+        monthCard.appendChild(dayRow);
+
+        // DATE GRID
+        const dateGrid =
+            document.createElement("div");
+
+        dateGrid.className = "dates";
+
+        // EMPTY SPACES BEFORE FIRST DATE
+        for (let i = 0; i < firstDay; i++) {
+
+            const empty =
+                document.createElement("span");
+
+            empty.className = "empty";
+            empty.textContent = " ";
+
+            dateGrid.appendChild(empty);
+        }
+
+        // ADD ALL DATES
+        for (let day = 1; day <= totalDays; day++) {
+
+            const dateElement =
+                document.createElement("span");
+
+            dateElement.textContent = day;
+
+            // HIGHLIGHT TODAY
+            if (
+                year === today.getFullYear() &&
+                month === today.getMonth() &&
+                day === today.getDate()
+            ) {
+                dateElement.classList.add("today");
+                dateElement.title = "Today 💗";
+            }
+
+            dateGrid.appendChild(dateElement);
+        }
+
+        monthCard.appendChild(dateGrid);
+
+        calendar.appendChild(monthCard);
+    }
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("yearInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            generateCalendar();
+        }
+
+    });
+
+// DEFAULT YEAR
+document.getElementById("yearInput").value =
+    new Date().getFullYear();
+
+generateCalendar();
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dreamy Calendar 🌷</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+    --pink: #ffdce8;
+    --lavender: #e9e0ff;
+    --blue: #dceeff;
+    --mint: #dcf5e9;
+    --peach: #ffe9d8;
+    --ink: #65566f;
+    --white: #fffdfd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #f1edff, #eaf8ff);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(35px, 6vw, 65px);
+    color: #d78da9;
+    text-shadow: 3px 3px white;
+}
+
+.header p {
+    font-size: 15px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.stickers {
+    font-size: 30px;
+    margin: 15px;
+    letter-spacing: 10px;
+}
+
+/* YEAR INPUT */
+
+.input-box {
+    background: rgba(255,255,255,.8);
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #d7c4dc66;
+    text-align: center;
+}
+
+.input-box label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    padding: 14px;
+    width: 180px;
+    border: 2px solid #efcddd;
+    border-radius: 15px;
+    font-size: 18px;
+    text-align: center;
+    color: var(--ink);
+    outline: none;
+    font-family: inherit;
+}
+
+.input-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 15px;
+    background: #eabbd1;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: .3s;
+}
+
+.input-box button:hover {
+    background: #d99bb8;
+    transform: translateY(-3px);
+}
+
+#message {
+    color: #d47b9f;
+    margin-top: 12px;
+}
+
+/* CALENDAR */
+
+.calendar-heading {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 38px;
+    margin: 45px 0 25px;
+    color: #b28acb;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* MONTH CARD */
+
+.month {
+    padding: 22px;
+    border-radius: 25px;
+    background: var(--white);
+    box-shadow: 0 7px 22px #bdaacb44;
+    transition: .3s;
+    border: 3px solid white;
+}
+
+.month:hover {
+    transform: translateY(-6px) rotate(-.5deg);
+    box-shadow: 0 12px 28px #bdaacb66;
+}
+
+.month:nth-child(6n+1) {
+    background: #fff0f5;
+}
+
+.month:nth-child(6n+2) {
+    background: #f1edff;
+}
+
+.month:nth-child(6n+3) {
+    background: #eaf6ff;
+}
+
+.month:nth-child(6n+4) {
+    background: #edfff4;
+}
+
+.month:nth-child(6n+5) {
+    background: #fff3e9;
+}
+
+.month:nth-child(6n) {
+    background: #fff0fa;
+}
+
+.month-title {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 27px;
+    margin-bottom: 17px;
+    color: #b67f9d;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.days span {
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 0;
+    color: #a58aa9;
+}
+
+.dates span {
+    padding: 10px 2px;
+    margin: 2px;
+    border-radius: 50%;
+    font-size: 13px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dates span:not(.empty):hover {
+    background: white;
+    cursor: pointer;
+    color: #d47b9f;
+}
+
+.today {
+    background: #e8b4cc !important;
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 3px 9px #d99bb866;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin: 50px 0 15px;
+    font-family: 'Pacifico', cursive;
+    font-size: 23px;
+    color: #c38eac;
+}
+
+.actions {
+    text-align: center;
+    margin: 25px;
+}
+
+.actions button {
+    background: #d9c8f5;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 20px;
+    color: #66547b;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.actions button:hover {
+    background: #c7b1ed;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .month {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .input-box button {
+        margin: 12px 0 0;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .input-box, .actions {
+        display: none;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .month {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #eee;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="stickers">🌷 ✨ 🦋 🎀</div>
+    <h1>My Dreamy Calendar</h1>
+    <p>♡ A YEAR FULL OF LITTLE MOMENTS ♡</p>
+    <div class="stickers">☁️ 🌸 🧸 💗</div>
+</header>
+
+<section class="input-box">
+    <label for="yearInput">🎀 Enter your favourite year</label>
+
+    <input
+        type="number"
+        id="yearInput"
+        placeholder="e.g. 2027"
+        min="1"
+        max="9999"
+    >
+
+    <button onclick="generateCalendar()">
+        Create Calendar ✨
+    </button>
+
+    <p id="message"></p>
+</section>
+
+<h2 class="calendar-heading" id="calendarHeading">
+    Your Beautiful Year 🌸
+</h2>
+
+<main class="calendar-grid" id="calendar"></main>
+
+<div class="actions">
+    <button onclick="window.print()">
+        🖨️ Print My Calendar
+    </button>
+</div>
+
+<footer class="footer">
+    Made with ♡ and a little bit of magic ✨
+    <br>
+    <small style="font-size:13px">
+        Collect memories, not just dates 🌷
+    </small>
+</footer>
+
+<script>
+
+// MONTH NAMES
+const months = [
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
+];
+
+// WEEK DAYS
+const weekdays = [
+    "Sun", "Mon", "Tue",
+    "Wed", "Thu", "Fri", "Sat"
+];
+
+// GENERATE CALENDAR
+function generateCalendar() {
+
+    const year = Number(
+        document.getElementById("yearInput").value
+    );
+
+    const calendar = document.getElementById("calendar");
+    const heading = document.getElementById("calendarHeading");
+    const message = document.getElementById("message");
+
+    // VALIDATION
+    if (
+        !Number.isInteger(year) ||
+        year < 1 ||
+        year > 9999
+    ) {
+        message.textContent =
+            "Oops! Please enter a valid year 🌷";
+        return;
+    }
+
+    message.textContent = "";
+    calendar.innerHTML = "";
+
+    heading.textContent =
+        "✿ Your Beautiful " + year + " ✿";
+
+    const today = new Date();
+
+    // LOOP THROUGH ALL 12 MONTHS
+    for (let month = 0; month < 12; month++) {
+
+        // FIRST DAY OF MONTH
+        const firstDay =
+            new Date(year, month, 1).getDay();
+
+        // NUMBER OF DAYS IN MONTH
+        const totalDays =
+            new Date(year, month + 1, 0).getDate();
+
+        // MONTH CARD
+        const monthCard =
+            document.createElement("section");
+
+        monthCard.className = "month";
+
+        // MONTH TITLE
+        const title =
+            document.createElement("h3");
+
+        title.className = "month-title";
+        title.textContent =
+            months[month] + " 🌸";
+
+        monthCard.appendChild(title);
+
+        // WEEKDAY ROW
+        const dayRow =
+            document.createElement("div");
+
+        dayRow.className = "days";
+
+        weekdays.forEach(day => {
+
+            const dayElement =
+                document.createElement("span");
+
+            dayElement.textContent = day;
+            dayRow.appendChild(dayElement);
+
+        });
+
+        monthCard.appendChild(dayRow);
+
+        // DATE GRID
+        const dateGrid =
+            document.createElement("div");
+
+        dateGrid.className = "dates";
+
+        // EMPTY SPACES BEFORE FIRST DATE
+        for (let i = 0; i < firstDay; i++) {
+
+            const empty =
+                document.createElement("span");
+
+            empty.className = "empty";
+            empty.textContent = " ";
+
+            dateGrid.appendChild(empty);
+        }
+
+        // ADD ALL DATES
+        for (let day = 1; day <= totalDays; day++) {
+
+            const dateElement =
+                document.createElement("span");
+
+            dateElement.textContent = day;
+
+            // HIGHLIGHT TODAY
+            if (
+                year === today.getFullYear() &&
+                month === today.getMonth() &&
+                day === today.getDate()
+            ) {
+                dateElement.classList.add("today");
+                dateElement.title = "Today 💗";
+            }
+
+            dateGrid.appendChild(dateElement);
+        }
+
+        monthCard.appendChild(dateGrid);
+
+        calendar.appendChild(monthCard);
+    }
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("yearInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            generateCalendar();
+        }
+
+    });
+
+// DEFAULT YEAR
+document.getElementById("yearInput").value =
+    new Date().getFullYear();
+
+generateCalendar();
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dreamy Calendar 🌷</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+    --pink: #ffdce8;
+    --lavender: #e9e0ff;
+    --blue: #dceeff;
+    --mint: #dcf5e9;
+    --peach: #ffe9d8;
+    --ink: #65566f;
+    --white: #fffdfd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #f1edff, #eaf8ff);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(35px, 6vw, 65px);
+    color: #d78da9;
+    text-shadow: 3px 3px white;
+}
+
+.header p {
+    font-size: 15px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.stickers {
+    font-size: 30px;
+    margin: 15px;
+    letter-spacing: 10px;
+}
+
+/* YEAR INPUT */
+
+.input-box {
+    background: rgba(255,255,255,.8);
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #d7c4dc66;
+    text-align: center;
+}
+
+.input-box label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    padding: 14px;
+    width: 180px;
+    border: 2px solid #efcddd;
+    border-radius: 15px;
+    font-size: 18px;
+    text-align: center;
+    color: var(--ink);
+    outline: none;
+    font-family: inherit;
+}
+
+.input-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 15px;
+    background: #eabbd1;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: .3s;
+}
+
+.input-box button:hover {
+    background: #d99bb8;
+    transform: translateY(-3px);
+}
+
+#message {
+    color: #d47b9f;
+    margin-top: 12px;
+}
+
+/* CALENDAR */
+
+.calendar-heading {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 38px;
+    margin: 45px 0 25px;
+    color: #b28acb;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* MONTH CARD */
+
+.month {
+    padding: 22px;
+    border-radius: 25px;
+    background: var(--white);
+    box-shadow: 0 7px 22px #bdaacb44;
+    transition: .3s;
+    border: 3px solid white;
+}
+
+.month:hover {
+    transform: translateY(-6px) rotate(-.5deg);
+    box-shadow: 0 12px 28px #bdaacb66;
+}
+
+.month:nth-child(6n+1) {
+    background: #fff0f5;
+}
+
+.month:nth-child(6n+2) {
+    background: #f1edff;
+}
+
+.month:nth-child(6n+3) {
+    background: #eaf6ff;
+}
+
+.month:nth-child(6n+4) {
+    background: #edfff4;
+}
+
+.month:nth-child(6n+5) {
+    background: #fff3e9;
+}
+
+.month:nth-child(6n) {
+    background: #fff0fa;
+}
+
+.month-title {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 27px;
+    margin-bottom: 17px;
+    color: #b67f9d;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.days span {
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 0;
+    color: #a58aa9;
+}
+
+.dates span {
+    padding: 10px 2px;
+    margin: 2px;
+    border-radius: 50%;
+    font-size: 13px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dates span:not(.empty):hover {
+    background: white;
+    cursor: pointer;
+    color: #d47b9f;
+}
+
+.today {
+    background: #e8b4cc !important;
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 3px 9px #d99bb866;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin: 50px 0 15px;
+    font-family: 'Pacifico', cursive;
+    font-size: 23px;
+    color: #c38eac;
+}
+
+.actions {
+    text-align: center;
+    margin: 25px;
+}
+
+.actions button {
+    background: #d9c8f5;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 20px;
+    color: #66547b;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.actions button:hover {
+    background: #c7b1ed;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .month {
+        max-width: 450px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .input-box button {
+        margin: 12px 0 0;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .input-box, .actions {
+        display: none;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .month {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #eee;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="stickers">🌷 ✨ 🦋 🎀</div>
+    <h1>My Dreamy Calendar</h1>
+    <p>♡ A YEAR FULL OF LITTLE MOMENTS ♡</p>
+    <div class="stickers">☁️ 🌸 🧸 💗</div>
+</header>
+
+<section class="input-box">
+    <label for="yearInput">🎀 Enter your favourite year</label>
+
+    <input
+        type="number"
+        id="yearInput"
+        placeholder="e.g. 2027"
+        min="1"
+        max="9999"
+    >
+
+    <button onclick="generateCalendar()">
+        Create Calendar ✨
+    </button>
+
+    <p id="message"></p>
+</section>
+
+<h2 class="calendar-heading" id="calendarHeading">
+    Your Beautiful Year 🌸
+</h2>
+
+<main class="calendar-grid" id="calendar"></main>
+
+<div class="actions">
+    <button onclick="window.print()">
+        🖨️ Print My Calendar
+    </button>
+</div>
+
+<footer class="footer">
+    Made with ♡ and a little bit of magic ✨
+    <br>
+    <small style="font-size:13px">
+        Collect memories, not just dates 🌷
+    </small>
+</footer>
+
+<script>
+
+// MONTH NAMES
+const months = [
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
+];
+
+// WEEK DAYS
+const weekdays = [
+    "Sun", "Mon", "Tue",
+    "Wed", "Thu", "Fri", "Sat"
+];
+
+// GENERATE CALENDAR
+function generateCalendar() {
+
+    const year = Number(
+        document.getElementById("yearInput").value
+    );
+
+    const calendar = document.getElementById("calendar");
+    const heading = document.getElementById("calendarHeading");
+    const message = document.getElementById("message");
+
+    // VALIDATION
+    if (
+        !Number.isInteger(year) ||
+        year < 1 ||
+        year > 9999
+    ) {
+        message.textContent =
+            "Oops! Please enter a valid year 🌷";
+        return;
+    }
+
+    message.textContent = "";
+    calendar.innerHTML = "";
+
+    heading.textContent =
+        "✿ Your Beautiful " + year + " ✿";
+
+    const today = new Date();
+
+    // LOOP THROUGH ALL 12 MONTHS
+    for (let month = 0; month < 12; month++) {
+
+        // FIRST DAY OF MONTH
+        const firstDay =
+            new Date(year, month, 1).getDay();
+
+        // NUMBER OF DAYS IN MONTH
+        const totalDays =
+            new Date(year, month + 1, 0).getDate();
+
+        // MONTH CARD
+        const monthCard =
+            document.createElement("section");
+
+        monthCard.className = "month";
+
+        // MONTH TITLE
+        const title =
+            document.createElement("h3");
+
+        title.className = "month-title";
+        title.textContent =
+            months[month] + " 🌸";
+
+        monthCard.appendChild(title);
+
+        // WEEKDAY ROW
+        const dayRow =
+            document.createElement("div");
+
+        dayRow.className = "days";
+
+        weekdays.forEach(day => {
+
+            const dayElement =
+                document.createElement("span");
+
+            dayElement.textContent = day;
+            dayRow.appendChild(dayElement);
+
+        });
+
+        monthCard.appendChild(dayRow);
+
+        // DATE GRID
+        const dateGrid =
+            document.createElement("div");
+
+        dateGrid.className = "dates";
+
+        // EMPTY SPACES BEFORE FIRST DATE
+        for (let i = 0; i < firstDay; i++) {
+
+            const empty =
+                document.createElement("span");
+
+            empty.className = "empty";
+            empty.textContent = " ";
+
+            dateGrid.appendChild(empty);
+        }
+
+        // ADD ALL DATES
+        for (let day = 1; day <= totalDays; day++) {
+
+            const dateElement =
+                document.createElement("span");
+
+            dateElement.textContent = day;
+
+            // HIGHLIGHT TODAY
+            if (
+                year === today.getFullYear() &&
+                month === today.getMonth() &&
+                day === today.getDate()
+            ) {
+                dateElement.classList.add("today");
+                dateElement.title = "Today 💗";
+            }
+
+            dateGrid.appendChild(dateElement);
+        }
+
+        monthCard.appendChild(dateGrid);
+
+        calendar.appendChild(monthCard);
+    }
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("yearInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            generateCalendar();
+        }
+
+    });
+
+// DEFAULT YEAR
+document.getElementById("yearInput").value =
+    new Date().getFullYear();
+
+generateCalendar();
+
+</script>
+
+</body>
+</html>
+
